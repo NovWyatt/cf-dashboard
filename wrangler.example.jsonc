@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.149.0/config-schema.json",
+  // Sao chép file này thành wrangler.jsonc (file wrangler.jsonc đã được gitignore để bảo vệ account_id và tên miền riêng).
+  "name": "cf-dashboard",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  // Khuyên dùng tên miền riêng: Cache API không hoạt động trên workers.dev.
+  "routes": [{ "pattern": "cf.example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "ACCOUNT_ID": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+    "CACHE_SECONDS": "300"
+  },
+  "observability": { "enabled": true }
+  // Secret cần đặt bằng `wrangler secret put <TÊN>` (hoặc `wm w secret put <TÊN>`):
+  //   CF_API_TOKEN, DASH_PASSWORD
+}
